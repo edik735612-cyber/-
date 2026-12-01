@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Острые углы СПП — Тренажёр</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- HEADER -->
+    <header class="header">
+      <h1>📚 Острые углы СПП</h1>
+      <p class="subtitle">Интерактивный тренажёр и анкета</p>
+    </header>
+
+    <!-- MENU -->
+    <nav id="menu" class="menu">
+      <button class="menu-btn" data-section="theory">📖 Теория и памятка</button>
+      <button class="menu-btn" data-section="scheme">🗺 Схема разбора</button>
+      <button class="menu-btn primary" data-section="quiz-comma">✏️ Расставь запятые</button>
+      <button class="menu-btn primary" data-section="quiz-union">🔗 Выбери союз</button>
+      <button class="menu-btn" data-section="quiz-types">🧩 Типы придаточных</button>
+      <button class="menu-btn" data-section="survey">📋 Анкета-опрос</button>
+      <button class="menu-btn success" data-section="results">📊 Мои результаты</button>
+    </nav>
+
+    <!-- SECTIONS -->
+    <main>
+      <!-- THEORY -->
+      <section id="theory" class="section hidden">
+        <h2>📋 5 правил безупречного СПП</h2>
+        <div class="card">
+          <ol class="rules">
+            <li><strong>Найди границу</strong> между главной и придаточной частью → ставь запятую.</li>
+            <li><strong>Определи тип</strong> придаточного: определительное, изъяснительное или обстоятельственное.</li>
+            <li>Союзы <em>что, чтобы, если, когда, потому что</em> почти всегда требуют запятой.</li>
+            <li>При составных союзах (<em>для того чтобы, несмотря на то что</em>) смотри на смысл — запятая может быть перед всей конструкцией.</li>
+            <li><strong>Алгоритм:</strong> главная → придаточная → союз → запятая → проверка смысла.</li>
+          </ol>
+        </div>
+        <div class="card warning">
+          <h3>⚠️ Самые частые ошибки</h3>
+          <ul>
+            <li>Пропуск запятой перед «который», «что», «если»</li>
+            <li>Путаница союзов (что ↔ чтобы)</li>
+            <li>Неправильное присоединение придаточного</li>
+          </ul>
+        </div>
+        <button class="back-btn">← В меню</button>
+      </section>
+
+      <!-- SCHEME -->
+      <section id="scheme" class="section hidden">
+        <h2>🗺 Схема разбора СПП</h2>
+        <div class="scheme-box">
+          <div class="scheme-step">1. Найди <span class="main">главную часть</span></div>
+          <div class="arrow">↓</div>
+          <div class="scheme-step">2. Найди <span class="sub">придаточную часть</span></div>
+          <div class="arrow">↓</div>
+          <div class="scheme-step">3. Определи <span class="union">союз / союзное слово</span></div>
+          <div class="arrow">↓</div>
+          <div class="scheme-step">4. Поставь <span class="comma">запятую(ы)</span> на границе</div>
+          <div class="arrow">↓</div>
+          <div class="scheme-step">5. Проверь смысл предложения</div>
+        </div>
+        <div class="card example">
+          <p><strong>Пример:</strong></p>
+          <p>Я знаю, <span class="sub">что завтра будет контрольная</span>.</p>
+          <p class="small">Главная: «Я знаю» → придаточная изъяснительная с союзом «что» → запятая перед «что».</p>
+        </div>
+        <button class="back-btn">← В меню</button>
+      </section>
+
+      <!-- QUIZ COMMA -->
+      <section id="quiz-comma" class="section hidden">
+        <h2>✏️ Расставь запятые</h2>
+        <p class="hint">Нажми на место, где должна стоять запятая. Можно ставить несколько.</p>
+        <div id="comma-container"></div>
+        <div class="quiz-controls">
+          <button id="comma-check" class="btn primary">Проверить</button>
+          <button id="comma-next" class="btn" disabled>Следующее →</button>
+        </div>
+        <div id="comma-feedback" class="feedback hidden"></div>
+        <button class="back-btn">← В меню</button>
+      </section>
+
+      <!-- QUIZ UNION -->
+      <section id="quiz-union" class="section hidden">
+        <h2>🔗 Выбери правильный союз</h2>
+        <div id="union-container"></div>
+        <div class="quiz-controls">
+          <button id="union-check" class="btn primary">Проверить</button>
+          <button id="union-next" class="btn" disabled>Следующее →</button>
+        </div>
+        <div id="union-feedback" class="feedback hidden"></div>
+        <button class="back-btn">← В меню</button>
+      </section>
+
+      <!-- QUIZ TYPES -->
+      <section id="quiz-types" class="section hidden">
+        <h2>🧩 Определи тип придаточного</h2>
+        <div id="types-container"></div>
+        <div class="quiz-controls">
+          <button id="types-check" class="btn primary">Проверить</button>
+          <button id="types-next" class="btn" disabled>Следующее →</button>
+        </div>
+        <div id="types-feedback" class="feedback hidden"></div>
+        <button class="back-btn">← В меню</button>
+      </section>
+
+      <!-- SURVEY -->
+      <section id="survey" class="section hidden">
+        <h2>📋 Анкета-опрос</h2>
+        <p class="hint">Ответь честно — это поможет нам улучшить материалы.</p>
+        <form id="survey-form">
+          <div class="form-group">
+            <label>1. Какие трудности ты испытываешь при работе с СПП?</label>
+            <textarea name="difficulties" rows="3" placeholder="Напиши своими словами..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>2. Какие ошибки делаешь чаще всего?</label>
+            <div class="checkboxes">
+              <label><input type="checkbox" name="errors" value="пропуск запятых"> Пропуск запятых</label>
+              <label><input type="checkbox" name="errors" value="неправильный союз"> Неправильный выбор союза</label>
+              <label><input type="checkbox" name="errors" value="тип придаточного"> Не могу определить тип придаточного</label>
+              <label><input type="checkbox" name="errors" value="составные союзы"> Составные союзы</label>
+              <label><input type="checkbox" name="errors" value="логика"> Логика и смысл предложения</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>3. Насколько понятны правила пунктуации в СПП? (1–5)</label>
+            <div class="rating">
+              <label><input type="radio" name="clarity" value="1"> 1</label>
+              <label><input type="radio" name="clarity" value="2"> 2</label>
+              <label><input type="radio" name="clarity" value="3"> 3</label>
+              <label><input type="radio" name="clarity" value="4"> 4</label>
+              <label><input type="radio" name="clarity" value="5"> 5</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>4. Помогают ли тебе визуальные схемы?</label>
+            <div class="rating">
+              <label><input type="radio" name="schemes" value="да"> Да</label>
+              <label><input type="radio" name="schemes" value="нет"> Нет</label>
+              <label><input type="radio" name="schemes" value="иногда"> Иногда</label>
+            </div>
+          </div>
+          <button type="submit" class="btn primary full">Отправить анкету</button>
+        </form>
+        <div id="survey-thanks" class="feedback success hidden">Спасибо! Твои ответы сохранены.</div>
+        <button class="back-btn">← В меню</button>
+      </section>
+
+      <!-- RESULTS -->
+      <section id="results" class="section hidden">
+        <h2>📊 Мои результаты</h2>
+        <div id="results-box" class="card">
+          <p>Пройди задания, чтобы увидеть результаты.</p>
+        </div>
+        <button id="send-results" class="btn success full hidden">📤 Отправить результаты учителю</button>
+        <button class="back-btn">← В меню</button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Проект 9 «В» класса • Школа № 9
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
